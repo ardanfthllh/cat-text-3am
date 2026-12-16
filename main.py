@@ -46,6 +46,7 @@ def output_directory() -> str:
 def main() -> None:
     """Validate the line and write it as entry.txt, deterministically."""
     text = validate(ENTRY)
+    assert text.isprintable(), "entry must be printable"
     directory = output_directory()
     os.makedirs(directory, exist_ok=True)
     path = os.path.join(directory, "entry.txt")
